@@ -39,7 +39,7 @@ impl From<&LexiconEntry> for Candidate {
 }
 
 /// Maximum number of orthographic hints returned by a prefix lookup.
-const MAX_HINTS: usize = 3;
+const MAX_HINTS: usize = 5;
 
 struct TrieNode<T> {
     children: HashMap<char, TrieNode<T>>,
@@ -591,10 +591,10 @@ mod tests {
 
         assert_eq!(hanzi_of(&idx.lookup_hints("jir")), vec!["這个"]);
         assert_eq!(hanzi_of(&idx.lookup_hints("jire")), vec!["這个"]);
-        // Exact matches ("食", "遮") rank first, followed by shorter prefix match ("食飽未"), capped at 3
+        // Exact matches ("食", "遮") rank first, followed by shorter prefix matches ("食飽未", "食飯配滷蛋")
         assert_eq!(
             hanzi_of(&idx.lookup_hints("jia")),
-            vec!["食", "遮", "食飽未"]
+            vec!["食", "遮", "食飽未", "食飯配滷蛋"]
         );
     }
 
